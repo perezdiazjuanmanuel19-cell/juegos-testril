@@ -1,0 +1,60 @@
+:root {
+    --neon-pink: #ff00ff;
+    --neon-blue: #00ffff;
+    --bg-dark: #050505;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: white;
+    font-family: 'Rajdhani', sans-serif;
+    background-image: linear-gradient(rgba(157, 0, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(157, 0, 255, 0.05) 1px, transparent 1px);
+    background-size: 30px 30px;
+}
+
+.neon-text {
+    text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink);
+    font-family: 'Orbitron', sans-serif;
+}
+
+.cyber-border {
+    border: 2px solid var(--neon-blue);
+    box-shadow: 0 0 15px var(--neon-blue);
+    background: #000;
+}
+
+.hud-card {
+    background: rgba(15, 15, 15, 0.9);
+    border-left: 4px solid var(--neon-pink);
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+.btn-cyber {
+    border: 1px solid var(--neon-blue);
+    color: var(--neon-blue);
+    background: transparent;
+    font-family: 'Orbitron';
+    transition: 0.3s;
+}
+
+.btn-cyber:hover {
+    background: var(--neon-blue);
+    color: #000;
+    box-shadow: 0 0 15px var(--neon-blue);
+}
+
+canvas {
+    display: block;
+    margin: 0 auto;
+    image-rendering: pixelated;
+}
+
+.touch-controls {
+    max-width: 240px;
+    margin: 0 auto;
+}
+
+@media (min-width: 992px) {
+    .touch-controls { display: none; }
+}

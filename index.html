@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris Cyberpunk | Juan Manuel</title>
+    
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500&display=swap" rel="stylesheet">
+    
+    <!-- CSS DIRECTO (Sin carpeta) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container-fluid py-4">
+    <div class="row justify-content-center">
+        <!-- Header -->
+        <div class="col-12 text-center mb-4">
+            <h1 class="neon-text">TETRIS <span style="color: #00ffff;">2077</span></h1>
+            <p class="text-muted">Desarrollado por: <span class="text-white">Juan Manuel</span></p>
+        </div>
+
+        <!-- Panel de Configuración -->
+        <div class="col-lg-3 col-md-4 order-2 order-md-1">
+            <div class="hud-card cyber-border">
+                <h5 class="mb-3">⚙️ AJUSTES</h5>
+                <label class="small">DIFICULTAD</label>
+                <select id="difficulty" class="form-select bg-dark text-white border-secondary mb-3">
+                    <option value="1000">NOVATO</option>
+                    <option value="600" selected>CYBER-NINJA</option>
+                    <option value="200">VELOCIDAD LUZ</option>
+                </select>
+
+                <label class="small">PALETA</label>
+                <select id="palette" class="form-select bg-dark text-white border-secondary mb-3">
+                    <option value="cyber">NEON CLASSIC</option>
+                    <option value="retro">GAMEBOY</option>
+                    <option value="volcano">VOLCANO</option>
+                </select>
+
+                <button id="start-btn" class="btn btn-cyber w-100">REINICIAR</button>
+            </div>
+
+            <div class="hud-card mt-3">
+                <h5>⌨️ CONTROLES</h5>
+                <ul class="list-unstyled small text-secondary">
+                    <li>↔️ Flechas: Mover</li>
+                    <li>⬆️/Z/X: Rotar</li>
+                    <li>⬇️/Espacio: Caída</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Área de Juego -->
+        <div class="col-lg-4 col-md-8 order-1 order-md-2 text-center">
+            <div id="game-container" class="cyber-border d-inline-block">
+                <canvas id="tetris" width="240" height="480"></canvas>
+            </div>
+            
+            <div class="touch-controls mt-3">
+                <div class="d-flex justify-content-center gap-2 mb-2">
+                    <button class="btn btn-cyber" onclick="playerMove(-1)">◀️</button>
+                    <button class="btn btn-cyber" onclick="playerRotate(1)">🔄</button>
+                    <button class="btn btn-cyber" onclick="playerMove(1)">▶️</button>
+                </div>
+                <div class="d-flex justify-content-center gap-2">
+                    <button class="btn btn-cyber w-50" onclick="playerDrop()">🔽</button>
+                    <button class="btn btn-cyber w-50" onclick="playerHardDrop()">⚡ CAÍDA</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- HUD -->
+        <div class="col-lg-3 col-md-12 order-3">
+            <div class="hud-card cyber-border">
+                <h5>📊 DATOS</h5>
+                <div class="d-flex justify-content-between mt-3">
+                    <span>PUNTOS</span>
+                    <span id="score" class="neon-text fw-bold">0</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span>TIEMPO</span>
+                    <span id="timer" class="text-warning fw-bold">02:00</span>
+                </div>
+            </div>
+            <div class="hud-card mt-3">
+                <h5>🧩 SIGUIENTE</h5>
+                <div class="text-center py-2">
+                    <canvas id="nextPiece" width="100" height="100"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JS DIRECTO (Sin carpeta) -->
+<script src="game.js"></script>
+</body>
+</html>
